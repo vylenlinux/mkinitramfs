@@ -228,7 +228,10 @@ run_build_hook() {
 }
 
 cmd_exists() {
-    command -v "$1" >/dev/null 2>&1 || msg_error "command '$1' is not available."
+    command -v "$1" >/dev/null 2>&1 || {
+        msg_error "command '$1' is not available."
+        exit 1
+    }
 }
 
 add_compression() {
@@ -427,8 +430,8 @@ main() {
     }
 
     if [ -n "$OUTPUT" ]; then
-        if [ "${OUTPUT##*/}" != "$OUTPUT" ] && [ ! -d "$(dirname "$OUTPUT")" ]; then
-            msg_error "directory '$(dirname "$OUTPUT")' for output '${OUTPUT##*/}' does not exist."
+        if [ "${OUTPUT##*/}" != "$OUTPUT" ] && [ ! -d "${OUTPUT%/*}" ]; then
+            msg_error "directory '${OUTPUT%/*}' for output '${OUTPUT##*/}' does not exist."
             exit 1
         fi
 
