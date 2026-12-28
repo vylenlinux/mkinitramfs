@@ -1,12 +1,14 @@
 #!/bin/sh
 
 build_hook() {
-    REQMODULES="kernel/crypto
+    REQ_MODULES="kernel/crypto
         kernel/fs
         kernel/lib
         kernel/drivers/block
         kernel/drivers/ata
         kernel/drivers/md
+        kernel/drivers/mmc
+        kernel/drivers/pci/controller
         kernel/drivers/firewire
         kernel/drivers/input
         kernel/drivers/scsi
@@ -17,7 +19,7 @@ build_hook() {
         kernel/drivers/usb/host
         kernel/drivers/usb/storage"
 
-    for mod in $REQMODULES; do
+    for mod in $REQ_MODULES; do
         FTGT="${FTGT} /usr/lib/modules/${KERNEL}/${mod}"
     done
 
